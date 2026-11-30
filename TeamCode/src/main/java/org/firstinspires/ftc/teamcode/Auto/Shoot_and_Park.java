@@ -38,14 +38,8 @@ public class Shoot_and_Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                AutoCommands.Idle,
-                waitUntil(() -> Hardware.FlyWheel.getVelocity() >= 1500),
                 follow(follower, path1()),
-                AutoCommands.Shoot,
-                waitMs(ShooterConstants.AUTO_SHOOTER_TIME),
-                AutoCommands.Idle,
-                follow(follower, path2()),
-                AutoCommands.Off
+                follow(follower, path2())
                 );
     }
 
