@@ -3,12 +3,10 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.I2cDevice;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -89,7 +87,7 @@ public class Hardware {
         Gate = hardwareMap.get(Servo.class, "Gate");
 
         Gate.scaleRange(ShooterConstants.GATE_SERVO_CLOSED, ShooterConstants.GATE_SERVO_OPEN);
-        Hood.scaleRange(ShooterConstants.HOOD_SERVO_DOWN_POS, ShooterConstants.HOOD_SERVO_UP_POS);
+        Hood.scaleRange(ShooterConstants.HOOD_SERVO_MIN_POS, ShooterConstants.HOOD_SERVO_MAX_POS);
 
         //Pinpont
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");//tune mm

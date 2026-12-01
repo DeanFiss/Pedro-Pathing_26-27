@@ -46,7 +46,7 @@ public class Intake {
         return !Double.isNaN(distanceCm) && distanceCm < DETECTION_THRESHOLD_CM;
     }
 
-    public static void ishasFour() {
+    public static boolean ishasFour() {
         if (isGamePieceDetected()) {
             if (ISTIMER) {
                 ISTIMER = true;
@@ -59,6 +59,7 @@ public class Intake {
         } if (hasfour && !isGamePieceDetected()){
             hasfour = false;
         }
+        return hasfour;
     }
 
 
