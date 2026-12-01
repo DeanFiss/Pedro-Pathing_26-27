@@ -26,6 +26,7 @@ public class Scrim_TeleOp extends OpMode {
     private boolean isRumbleActive = false;
     private boolean shouldRumble = false;
     private Intake intake;
+    private boolean isHolding = false;
 
 
 
@@ -102,12 +103,7 @@ public class Scrim_TeleOp extends OpMode {
         Target = 8 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches + 1160;
         HoodPos = 0.012 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches -0.3;
 
-
-
-
         double y = -gamepad1.left_stick_y;
-
-
         double x = gamepad1.left_stick_x;
         double rx = gamepad1.right_stick_x;
 

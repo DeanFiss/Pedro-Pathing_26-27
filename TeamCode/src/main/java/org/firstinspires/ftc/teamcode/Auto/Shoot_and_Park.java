@@ -28,7 +28,7 @@ public class Shoot_and_Park extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 270);
+    private final Pose start = poseFactory.of(56, 2, 270);
     private final Pose point1 = poseFactory.of(56, 10, 270);
     private final Pose path2Start = poseFactory.of(56, 10, 270);
     private final Pose path2 = poseFactory.of(13, 90, 180);
@@ -57,7 +57,6 @@ public class Shoot_and_Park extends LinearOpMode {
         follower.update();
 
         waitForStart();
-        schedule(AutoCommands.Idle);
         schedule(autoRoutine());
 
         while (opModeIsActive()) {

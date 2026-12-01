@@ -88,12 +88,12 @@ public class Hardware {
         Hood = hardwareMap.get(Servo.class, "Hood");
         Gate = hardwareMap.get(Servo.class, "Gate");
 
-        //Gate.scaleRange(ShooterConstants.GATE_SERVO_CLOSED, ShooterConstants.GATE_SERVO_OPEN);
-        // Hood.scaleRange(ShooterConstants.HOOD_SERVO_DOWN_POS, ShooterConstants.HOOD_SERVO_UP_POS);
+        Gate.scaleRange(ShooterConstants.GATE_SERVO_CLOSED, ShooterConstants.GATE_SERVO_OPEN);
+        Hood.scaleRange(ShooterConstants.HOOD_SERVO_DOWN_POS, ShooterConstants.HOOD_SERVO_UP_POS);
 
         //Pinpont
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");//tune mm
-        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
+        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpoint.setEncoderDirections(
                 GoBildaPinpointDriver.EncoderDirection.FORWARD,                          //tune
                 GoBildaPinpointDriver.EncoderDirection.FORWARD                           //tune
