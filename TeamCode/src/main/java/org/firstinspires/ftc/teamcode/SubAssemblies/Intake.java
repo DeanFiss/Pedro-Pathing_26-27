@@ -29,7 +29,6 @@ public class Intake {
         }
 
         double distanceCm = ((DistanceSensor) coloursensor).getDistance(DistanceUnit.CM);
-
         telemetry.addData("Distance (cm)", "%.2f", distanceCm);
         telemetry.addData("Piece Detected", isGamePieceDetected());
 
@@ -45,20 +44,18 @@ public class Intake {
     }
 
     public static boolean ishasFour() {
-        // Once latched true, keep it true for the rest of the cycle
         if (hasfour) {
             return true;
         }
 
         if (isGamePieceDetected()) {
             if (!isTiming) {
-                detectionTimer.reset(); // Start timer when piece first appears
+                detectionTimer.reset();
                 isTiming = true;
-            } else if (detectionTimer.milliseconds() >= 500) {
-                hasfour = true; // Latch true after 500ms of continuous presence
+            } else if (detectionTimer.milliseconds() >= 300) {
+                hasfour = true;
             }
         } else {
-            // Piece lost before 500ms, reset timing
             isTiming = false;
             detectionTimer.reset();
         }
@@ -66,7 +63,6 @@ public class Intake {
         return hasfour;
     }
 
-    // Call this at the start of your autonomous routine or when you want to reset the intake state
     public static void reset() {
         hasfour = false;
         isTiming = false;

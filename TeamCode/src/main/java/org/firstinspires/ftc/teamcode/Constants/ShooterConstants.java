@@ -14,6 +14,6 @@ public class ShooterConstants {
     public static double HOOD_SERVO_MAX_POS         = 0.35; //Tune
     public static double GATE_SERVO_CLOSED          = 0;
     public static double GATE_SERVO_OPEN            = 0.2;
-    public static double AUTO_SHOOTER_TIME          = 5000; //Tune
+    public static double AUTO_SHOOTER_TIME          = 2000; //Tune
 
 }

@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Hardware;
 import org.firstinspires.ftc.teamcode.SubAssemblies.Intake;
+import org.firstinspires.ftc.teamcode.SubAssemblies.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
@@ -32,7 +33,7 @@ public class AutoPath extends LinearOpMode {
 
     public Command autoRoutine() {
         return parallel(
-                AutoCommands.Idle,
+                AutoCommands.SpinFlywheel,
                 sequential(
                         follow(follower, path1Path()),
                         AutoCommands.Intake,
@@ -49,6 +50,7 @@ public class AutoPath extends LinearOpMode {
         Scheduler.reset();
         new Hardware(hardwareMap);
         Intake.Init(hardwareMap);
+        Intake.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -57,6 +59,7 @@ public class AutoPath extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
+            Shooter.GetDistance();
             follower.update();
             Scheduler.execute();
 
@@ -64,6 +67,11 @@ public class AutoPath extends LinearOpMode {
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
             telemetry.addData("Has Four?", Intake.hasfour);
+            telemetry.addData("Limelight CanSee?", Shooter.CanSee);
+            telemetry.addData("Calculated Distance", "%.2f", Shooter.distanceFromLimelightToGoalInches);
+            telemetry.addData("FlyWheel Target", "%.4f", AutoCommands.TargetVelocity);
+            telemetry.addData("Flywheel's current Velocity", "%.4f", org.firstinspires.ftc.teamcode.Hardware.FlyWheel.getVelocity());
+
 
             if (follower.currentPath() != null) {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());

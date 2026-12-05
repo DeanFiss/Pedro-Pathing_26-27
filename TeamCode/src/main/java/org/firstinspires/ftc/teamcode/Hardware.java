@@ -101,11 +101,9 @@ public class Hardware {
         limitSwitch = hardwareMap.get(TouchSensor.class, "Limitswitch");
         coloursensor = hardwareMap.get(NormalizedColorSensor.class, "Coloursensor" );
 
-
-
-
         //LimeLight
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.start();
         limelight.pipelineSwitch(0);
 
 
