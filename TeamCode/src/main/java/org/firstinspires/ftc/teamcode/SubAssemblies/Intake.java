@@ -13,10 +13,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 public class Intake {
     private static Hardware hardware;
     private static final double DETECTION_THRESHOLD_CM = 3.0;
-    private static final ElapsedTime timer = new ElapsedTime();
+    private static final ElapsedTime detectionTimer = new ElapsedTime();
 
-    private static boolean ISTIMER;
-    public static boolean hasfour;
+    private static boolean isTiming = false;
+    public static boolean hasfour = false;
 
     public void Init(HardwareMap ahwMap) {
         hardware = new Hardware(ahwMap);
@@ -28,7 +28,6 @@ public class Intake {
             return Double.NaN;
         }
 
-        // Cast coloursensor to DistanceSensor (works if declared as NormalizedColorSensor or ColorRangeSensor in Hardware)
         double distanceCm = ((DistanceSensor) coloursensor).getDistance(DistanceUnit.CM);
 
         telemetry.addData("Distance (cm)", "%.2f", distanceCm);
@@ -37,7 +36,6 @@ public class Intake {
         return distanceCm;
     }
 
-    // Helper method you can call in your OpModes to check if an item is inside the intake
     public static boolean isGamePieceDetected() {
         if (hardware == null || coloursensor == null) {
             return false;
@@ -47,20 +45,31 @@ public class Intake {
     }
 
     public static boolean ishasFour() {
-        if (isGamePieceDetected()) {
-            if (ISTIMER) {
-                ISTIMER = true;
-            }
-        } else if (!isGamePieceDetected()) {
-            timer.reset();
-            ISTIMER = false;
-        } if (timer.milliseconds() > 500) {
-             hasfour = true;
-        } if (hasfour && !isGamePieceDetected()){
-            hasfour = false;
+        // Once latched true, keep it true for the rest of the cycle
+        if (hasfour) {
+            return true;
         }
+
+        if (isGamePieceDetected()) {
+            if (!isTiming) {
+                detectionTimer.reset(); // Start timer when piece first appears
+                isTiming = true;
+            } else if (detectionTimer.milliseconds() >= 500) {
+                hasfour = true; // Latch true after 500ms of continuous presence
+            }
+        } else {
+            // Piece lost before 500ms, reset timing
+            isTiming = false;
+            detectionTimer.reset();
+        }
+
         return hasfour;
     }
 
-
+    // Call this at the start of your autonomous routine or when you want to reset the intake state
+    public static void reset() {
+        hasfour = false;
+        isTiming = false;
+        detectionTimer.reset();
+    }
 }

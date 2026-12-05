@@ -12,7 +12,9 @@ public class AutoCommands {
     public static int currentPresetIndex = 0;
     public static double TargetVelocity;
     public static double TargetHoodAngle;
-    public static ElapsedTime timer = new ElapsedTime();
+    private static ElapsedTime intakeTimer = new ElapsedTime();
+    private static ElapsedTime flowerTimer = new ElapsedTime();
+    private static ElapsedTime shootTimer = new ElapsedTime();
 
     public static Command Idle = Command.build()
             .setExecute(() -> {
@@ -22,12 +24,13 @@ public class AutoCommands {
                 org.firstinspires.ftc.teamcode.Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_UP_POS);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_IDLE_VELOCITY);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeRight.setVelocity(IntakeConstants.INTAKE_IDLE_VELOCITY);
-                TargetHoodAngle = 0.012 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches -0.3;
+                TargetHoodAngle = 0.012 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches - 0.3;
                 TargetVelocity = 8 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches + 1160;
                 org.firstinspires.ftc.teamcode.Hardware.FlyWheel.setVelocity(TargetVelocity);
                 org.firstinspires.ftc.teamcode.Hardware.Hood.setPosition(TargetHoodAngle);
                 Hardware.Gate.setPosition(ShooterConstants.GATE_SERVO_CLOSED);
             })
+            .setDone(() -> false)
             .setPriority(-1)
             .setInterruptedBehavior(InterruptedBehavior.SUSPEND)
             .requiring(
@@ -37,11 +40,13 @@ public class AutoCommands {
                     org.firstinspires.ftc.teamcode.Hardware.IntakeBarRight,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeLeft,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeRight,
+                    org.firstinspires.ftc.teamcode.Hardware.FlyWheel,
+                    org.firstinspires.ftc.teamcode.Hardware.Hood,
                     org.firstinspires.ftc.teamcode.Hardware.Gate);
 
     public static Command Intake = Command.build()
             .setStart(() -> {
-                timer.reset();
+                intakeTimer.reset();
             })
             .setExecute(() -> {
                 org.firstinspires.ftc.teamcode.Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_VELOCITY);
@@ -49,17 +54,16 @@ public class AutoCommands {
                 org.firstinspires.ftc.teamcode.Hardware.IntakeBarLeft.setPosition(IntakeConstants.LEFT_INTAKE_SERVO_DOWN_POS);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_DOWN_POS);
             })
-            .setDone(()-> timer.seconds() >= IntakeConstants.AUTO_INTAKE_TIME || org.firstinspires.ftc.teamcode.SubAssemblies.Intake.ishasFour())
+            .setDone(() -> intakeTimer.seconds() >= IntakeConstants.AUTO_INTAKE_TIME || org.firstinspires.ftc.teamcode.SubAssemblies.Intake.ishasFour())
             .requiring(
                     org.firstinspires.ftc.teamcode.Hardware.IntakeLeft,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeRight,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeBarLeft,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeBarRight);
 
-
     public static Command FlowerIntake = Command.build()
             .setStart(() -> {
-                timer.reset();
+                flowerTimer.reset();
             })
             .setExecute(() -> {
                 org.firstinspires.ftc.teamcode.Hardware.FlowerRampLeft.setPosition(IntakeConstants.LEFT_FLOWER_RAMP_SERVO_DOWN_POS);
@@ -69,28 +73,29 @@ public class AutoCommands {
                 org.firstinspires.ftc.teamcode.Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_VELOCITY);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeRight.setVelocity(IntakeConstants.INTAKE_VELOCITY);
             })
-            .setDone(()-> timer.seconds() >= IntakeConstants.AUTO_FLOWER_INTAKE_TIME || org.firstinspires.ftc.teamcode.SubAssemblies.Intake.ishasFour())
+            .setDone(() -> flowerTimer.seconds() >= IntakeConstants.AUTO_FLOWER_INTAKE_TIME || org.firstinspires.ftc.teamcode.SubAssemblies.Intake.ishasFour())
             .requiring(
                     org.firstinspires.ftc.teamcode.Hardware.FlowerRampLeft,
                     org.firstinspires.ftc.teamcode.Hardware.FlowerRampRight,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeBarLeft,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeBarRight,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeLeft,
-                    org.firstinspires.ftc.teamcode.Hardware.IntakeRight
-            );
+                    org.firstinspires.ftc.teamcode.Hardware.IntakeRight);
 
     public static Command Shoot = Command.build()
             .setStart(() -> {
-                timer.reset();
+                shootTimer.reset();
             })
             .setExecute(() -> {
+                TargetHoodAngle = 0.012 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches - 0.3;
+                TargetVelocity = 8 * org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches + 1160;
                 org.firstinspires.ftc.teamcode.Hardware.FlyWheel.setVelocity(TargetVelocity);
                 org.firstinspires.ftc.teamcode.Hardware.Hood.setPosition(TargetHoodAngle);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeRight.setVelocity(IntakeConstants.INTAKE_VELOCITY);
                 org.firstinspires.ftc.teamcode.Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_VELOCITY);
                 org.firstinspires.ftc.teamcode.Hardware.Gate.setPosition(ShooterConstants.GATE_SERVO_OPEN);
             })
-            .setDone(() -> timer.seconds() >= ShooterConstants.AUTO_SHOOTER_TIME)
+            .setDone(() -> shootTimer.seconds() >= ShooterConstants.AUTO_SHOOTER_TIME)
             .setEnd(endCondition -> {
                 currentPresetIndex += 1;
                 org.firstinspires.ftc.teamcode.Hardware.Gate.setPosition(ShooterConstants.GATE_SERVO_CLOSED);
@@ -99,8 +104,8 @@ public class AutoCommands {
                     org.firstinspires.ftc.teamcode.Hardware.IntakeRight,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeLeft,
                     org.firstinspires.ftc.teamcode.Hardware.Gate,
-                    org.firstinspires.ftc.teamcode.Hardware.FlyWheel
-                    );
+                    org.firstinspires.ftc.teamcode.Hardware.FlyWheel,
+                    org.firstinspires.ftc.teamcode.SubAssemblies.Shooter.distanceFromLimelightToGoalInches);
 
     public static Command Off = Command.build()
             .setExecute(() -> {
@@ -123,6 +128,5 @@ public class AutoCommands {
                     org.firstinspires.ftc.teamcode.Hardware.IntakeLeft,
                     org.firstinspires.ftc.teamcode.Hardware.IntakeRight,
                     Hardware.Gate,
-                    Hardware.Hood
-            );
+                    Hardware.Hood);
 }
