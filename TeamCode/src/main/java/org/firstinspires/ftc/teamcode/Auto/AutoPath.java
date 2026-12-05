@@ -48,6 +48,7 @@ public class AutoPath extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
         new Hardware(hardwareMap);
+        Intake.Init(hardwareMap);
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();

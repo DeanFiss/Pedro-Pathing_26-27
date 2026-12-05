@@ -18,7 +18,7 @@ public class Intake {
     private static boolean isTiming = false;
     public static boolean hasfour = false;
 
-    public void Init(HardwareMap ahwMap) {
+    public static void Init(HardwareMap ahwMap) {
         hardware = new Hardware(ahwMap);
     }
 
