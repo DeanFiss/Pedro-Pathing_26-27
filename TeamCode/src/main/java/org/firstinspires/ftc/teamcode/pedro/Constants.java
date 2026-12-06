@@ -26,13 +26,6 @@ public class Constants {
         c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
         c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
-
-
-
-
-
-
-
     });
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
@@ -57,7 +50,7 @@ public class Constants {
                 c.coast.set(Controller.proportionalFeedforward(0.011521213748115789));
                 c.brake.set(Controller.proportionalFeedforward(0.00979303168589842));
 
-                c.headingFeedback.set(Controller.proportional(5.849748186102304));
+                c.headingFeedback.set(Controller.proportional(4)); //5.849748186102304
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04657516440552415, 0.010996756912952307));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.0955927014534637, 0.029815441418308164));

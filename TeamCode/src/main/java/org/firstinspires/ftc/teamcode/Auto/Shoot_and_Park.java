@@ -67,7 +67,7 @@ public class Shoot_and_Park extends LinearOpMode {
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
             telemetry.addData("Shooting Active?", AutoCommands.Shoot.isScheduled());
-            telemetry.addData("System Idle?", AutoCommands.Idle.isScheduled());
+
             telemetry.addData("Flywheel vel", org.firstinspires.ftc.teamcode.Hardware.FlyWheel.getVelocity());
 
             if (follower.currentPath() != null) {

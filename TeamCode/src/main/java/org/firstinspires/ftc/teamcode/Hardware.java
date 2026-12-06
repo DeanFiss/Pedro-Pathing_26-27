@@ -70,8 +70,8 @@ public class Hardware {
         IntakeLeft.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         IntakeRight.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(45, 0, 0, 20);
-        FlyWheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        PIDFCoefficients FlyWheelPIDFCoefficients = new PIDFCoefficients(45, 0, 0, 20);
+        FlyWheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, FlyWheelPIDFCoefficients);
 
         Turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FlyWheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -86,8 +86,7 @@ public class Hardware {
         Hood = hardwareMap.get(Servo.class, "Hood");
         Gate = hardwareMap.get(Servo.class, "Gate");
 
-        //Gate.scaleRange(ShooterConstants.GATE_SERVO_CLOSED, ShooterConstants.GATE_SERVO_OPEN);
-        //Hood.scaleRange(ShooterConstants.HOOD_SERVO_MIN_POS, ShooterConstants.HOOD_SERVO_MAX_POS);
+
 
         //Pinpont
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");//tune mm

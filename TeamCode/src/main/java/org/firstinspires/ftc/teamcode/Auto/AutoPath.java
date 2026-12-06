@@ -32,16 +32,13 @@ public class AutoPath extends LinearOpMode {
     private final Pose point3 = poseFactory.of(0, 20, 0);
 
     public Command autoRoutine() {
-        return parallel(
-                AutoCommands.SpinFlywheel,
-                sequential(
+        return sequential(
                         follow(follower, path1Path()),
                         AutoCommands.Intake,
                         follow(follower, path2Path()),
                         AutoCommands.Shoot,
                         follow(follower, path3Path()),
                         AutoCommands.Off
-                )
         );
     }
 
@@ -51,6 +48,7 @@ public class AutoPath extends LinearOpMode {
         new Hardware(hardwareMap);
         Intake.Init(hardwareMap);
         Intake.reset();
+        AutoCommands.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -60,14 +58,20 @@ public class AutoPath extends LinearOpMode {
 
         while (opModeIsActive()) {
             Shooter.GetDistance();
+            Shooter.DoneShooting();
+            Intake.ishasFour();
+
+
             follower.update();
             Scheduler.execute();
+            AutoCommands.updateSubsystems();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
             telemetry.addData("Has Four?", Intake.hasfour);
             telemetry.addData("Limelight CanSee?", Shooter.CanSee);
+            telemetry.addData("Done Shooting?", Shooter.DoneShooting());
             telemetry.addData("Calculated Distance", "%.2f", Shooter.distanceFromLimelightToGoalInches);
             telemetry.addData("FlyWheel Target", "%.4f", AutoCommands.TargetVelocity);
             telemetry.addData("Flywheel's current Velocity", "%.4f", org.firstinspires.ftc.teamcode.Hardware.FlyWheel.getVelocity());

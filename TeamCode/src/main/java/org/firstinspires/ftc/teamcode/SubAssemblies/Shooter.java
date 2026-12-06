@@ -6,6 +6,9 @@ import static org.firstinspires.ftc.teamcode.Constants.TurretConstants.LIMELIGHT
 import static org.firstinspires.ftc.teamcode.Hardware.limelight;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.Constants.ShooterConstants;
 
 public class Shooter {
 
@@ -14,6 +17,9 @@ public class Shooter {
     public static double angleToGoalRadians;
     public static double distanceFromLimelightToGoalInches;
     public static boolean CanSee;
+    public static final ElapsedTime ShootingTimer = new ElapsedTime();
+    private static boolean timerstarted = false;
+
     public static void GetDistance(){
         LLResult result = limelight.getLatestResult();
 
@@ -33,6 +39,22 @@ public class Shooter {
         }
     }
 
+    public static boolean DoneShooting() {
+        if (Intake.ishasFour() && !timerstarted) {
+            timerstarted = true;
+            ShootingTimer.reset();
+        } else if (Intake.ishasFour() && timerstarted) {
+            if (ShootingTimer.milliseconds() >= ShooterConstants.AUTO_SHOOTER_TIME) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void reset() {
+        timerstarted = false;
+        ShootingTimer.reset();
+    }
     /*if (gamepad1.a) {
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()) {

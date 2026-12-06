@@ -71,37 +71,36 @@ public class UpSide_Solo_Back_Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                AutoCommands.Idle,
                 follow(follower, path1()),
                 AutoCommands.Shoot,
                 waitMs(ShooterConstants.AUTO_SHOOTER_TIME),
                 AutoCommands.Intake,
                 follow(follower, path2()),
-                AutoCommands.Idle,
+                
                 follow(follower, path3()),
                 AutoCommands.Shoot,
                 waitMs(ShooterConstants.AUTO_SHOOTER_TIME),
-                AutoCommands.Idle,
+                
                 follow(follower, path4()),
                 AutoCommands.FlowerIntake,
                 follow(follower, path5()),
                 waitMs(IntakeConstants.AUTO_FLOWER_INTAKE_TIME),
                 follow(follower, path6()),
-                AutoCommands.Idle,
+                
                 follow(follower, path7()),
                 AutoCommands.Shoot,
                 waitMs(ShooterConstants.AUTO_SHOOTER_TIME),
-                AutoCommands.Idle,
+                
                 follow(follower, path8()),
                 AutoCommands.FlowerIntake,
                 follow(follower, path9()),
                 waitMs(IntakeConstants.AUTO_FLOWER_INTAKE_TIME),
                 follow(follower, path10()),
-                AutoCommands.Idle,
+                
                 follow(follower, path11()),
                 AutoCommands.Shoot,
                 waitMs(ShooterConstants.AUTO_SHOOTER_TIME),
-                AutoCommands.Idle,
+                
                 follow(follower, path12()),
                 AutoCommands.Off
                 );

@@ -99,7 +99,6 @@ public class DownSide_Semi_Solo_Front_Park extends LinearOpMode {
         follower.update();
 
         waitForStart();
-        schedule(AutoCommands.Idle);
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
