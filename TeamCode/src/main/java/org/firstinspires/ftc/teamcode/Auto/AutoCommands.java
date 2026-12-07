@@ -22,7 +22,6 @@ public class AutoCommands {
 
     private static ElapsedTime intakeTimer = new ElapsedTime();
     private static ElapsedTime flowerTimer = new ElapsedTime();
-    private static ElapsedTime shootTimer = new ElapsedTime();
 
     public static void updateSubsystems() {
         if (isOff) {
@@ -38,14 +37,6 @@ public class AutoCommands {
             return;
         }
 
-        if (isIntaking || isFlowerIntaking) {
-            Hardware.IntakeBarLeft.setPosition(IntakeConstants.LEFT_INTAKE_SERVO_DOWN_POS);
-            Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_DOWN_POS);
-        } else {
-            Hardware.IntakeBarLeft.setPosition(IntakeConstants.LEFT_INTAKE_SERVO_UP_POS);
-            Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_UP_POS);
-        }
-
         if (isFlowerIntaking) {
             Hardware.FlowerRampLeft.setPosition(IntakeConstants.LEFT_FLOWER_RAMP_SERVO_DOWN_POS);
             Hardware.FlowerRampRight.setPosition(IntakeConstants.RIGHT_FLOWER_RAMP_SERVO_DOWN_POS);
@@ -57,9 +48,13 @@ public class AutoCommands {
         if (isIntaking || isFlowerIntaking || isShooting) {
             Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_VELOCITY);
             Hardware.IntakeRight.setVelocity(IntakeConstants.INTAKE_VELOCITY);
+            Hardware.IntakeBarLeft.setPosition(IntakeConstants.LEFT_INTAKE_SERVO_DOWN_POS);
+            Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_DOWN_POS);
         } else {
             Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_IDLE_VELOCITY);
             Hardware.IntakeRight.setVelocity(IntakeConstants.INTAKE_IDLE_VELOCITY);
+            Hardware.IntakeBarLeft.setPosition(IntakeConstants.LEFT_INTAKE_SERVO_UP_POS);
+            Hardware.IntakeBarRight.setPosition(IntakeConstants.RIGHT_INTAKE_SERVO_UP_POS);
         }
 
         safeDistance = Shooter.CanSee ? Shooter.distanceFromLimelightToGoalInches : 35.0;

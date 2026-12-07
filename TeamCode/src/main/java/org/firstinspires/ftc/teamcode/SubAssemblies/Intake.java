@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.SubAssemblies;
 
+import static org.firstinspires.ftc.teamcode.Constants.IntakeConstants.DETECTION_THRESHOLD_CM;
 import static org.firstinspires.ftc.teamcode.Hardware.coloursensor;
 
 import com.qualcomm.robotcore.hardware.DistanceSensor;
@@ -7,12 +8,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Constants.IntakeConstants;
 import org.firstinspires.ftc.teamcode.Hardware;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 public class Intake {
     private static Hardware hardware;
-    private static final double DETECTION_THRESHOLD_CM = 3.0;
+
     private static final ElapsedTime detectionTimer = new ElapsedTime();
 
     private static boolean isTiming = false;
@@ -52,7 +54,7 @@ public class Intake {
             if (!isTiming) {
                 detectionTimer.reset();
                 isTiming = true;
-            } else if (detectionTimer.milliseconds() >= 300) {
+            } else if (detectionTimer.milliseconds() >= IntakeConstants.HAS_FOUR_TIME) {
                 hasfour = true;
             }
         } else {

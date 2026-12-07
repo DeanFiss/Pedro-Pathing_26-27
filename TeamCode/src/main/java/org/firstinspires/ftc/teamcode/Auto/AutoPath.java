@@ -45,7 +45,7 @@ public class AutoPath extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        new Hardware(hardwareMap);
+        new Hardware(hardwareMap); //turns on hardware
         Intake.Init(hardwareMap);
         Intake.reset();
         AutoCommands.reset();
@@ -60,6 +60,7 @@ public class AutoPath extends LinearOpMode {
             Shooter.GetDistance();
             Shooter.DoneShooting();
             Intake.ishasFour();
+            Intake.isGamePieceDetected();
 
 
             follower.update();

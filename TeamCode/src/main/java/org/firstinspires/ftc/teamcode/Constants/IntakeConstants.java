@@ -14,4 +14,6 @@ public class IntakeConstants {
     public static double INTAKE_IDLE_VELOCITY                           = 0;  //Tune
     public static double AUTO_FLOWER_INTAKE_TIME                        = 1000; //Tune
     public static double AUTO_INTAKE_TIME                               = 1000; //Tune
+    public static double HAS_FOUR_TIME                                    = 300; //Tune
+    public static double DETECTION_THRESHOLD_CM                         = 3.0; //Tune
 }
