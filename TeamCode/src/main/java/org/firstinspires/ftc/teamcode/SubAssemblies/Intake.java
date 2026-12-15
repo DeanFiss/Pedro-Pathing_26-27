@@ -46,9 +46,9 @@ public class Intake {
     }
 
     public static boolean ishasFour() {
-        if (hasfour) {
-            return true;
-        }
+        //if (hasfour) {
+            //return true;
+        //}
 
         if (isGamePieceDetected()) {
             if (!isTiming) {
@@ -56,10 +56,12 @@ public class Intake {
                 isTiming = true;
             } else if (detectionTimer.milliseconds() >= IntakeConstants.HAS_FOUR_TIME) {
                 hasfour = true;
+                return true;
             }
         } else {
             isTiming = false;
             detectionTimer.reset();
+            hasfour = false;
         }
 
         return hasfour;

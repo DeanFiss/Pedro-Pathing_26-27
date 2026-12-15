@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.Hardware;
 import org.firstinspires.ftc.teamcode.SubAssemblies.Intake;
 import org.firstinspires.ftc.teamcode.SubAssemblies.Shooter;
+import org.firstinspires.ftc.teamcode.SubAssemblies.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
@@ -33,12 +34,12 @@ public class AutoPath extends LinearOpMode {
 
     public Command autoRoutine() {
         return sequential(
-                        follow(follower, path1Path()),
-                        AutoCommands.Intake,
-                        follow(follower, path2Path()),
-                        AutoCommands.Shoot,
-                        follow(follower, path3Path()),
-                        AutoCommands.Off
+                follow(follower, path1Path()),
+                AutoCommands.Intake,
+                follow(follower, path2Path()),
+                AutoCommands.Shoot,
+                follow(follower, path3Path()),
+                AutoCommands.Off
         );
     }
 
@@ -48,7 +49,8 @@ public class AutoPath extends LinearOpMode {
         new Hardware(hardwareMap); //turns on hardware
         Intake.Init(hardwareMap);
         Intake.reset();
-        AutoCommands.reset();
+        //Turret.Init();
+        AutoCommands.reset(); //
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -61,6 +63,8 @@ public class AutoPath extends LinearOpMode {
             Shooter.DoneShooting();
             Intake.ishasFour();
             Intake.isGamePieceDetected();
+            //Turret.GetTurretAngle();
+
 
 
             follower.update();

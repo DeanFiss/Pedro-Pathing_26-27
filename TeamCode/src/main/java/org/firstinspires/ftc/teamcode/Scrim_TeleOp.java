@@ -42,13 +42,12 @@ public class Scrim_TeleOp extends OpMode {
     @Override
     public void start() {
         limelight.start();
+        Intake.reset();
         intake.Init(hardwareMap);
     }
 
     @Override
     public void loop() {
-
-
 
         if (Inatkeon == 1) {
             org.firstinspires.ftc.teamcode.Hardware.IntakeLeft.setVelocity(IntakeConstants.INTAKE_VELOCITY);
