@@ -10,10 +10,11 @@ public class ShooterConstants {
     public static double PASS_THROUGH_POINT_RADIUS  = 5; //inches //Change
     public static double HOOD_MAX_ANGLE             = Math.toRadians(70); //Tune //Math.toRadians(Degrees);
     public static double HOOD_MIN_ANGLE             = Math.toRadians(30); //Tune //Math.toRadians(Degrees);
-    public static double HOOD_SERVO_MIN_POS         = 0; //Tune
-    public static double HOOD_SERVO_MAX_POS         = 0.35; //Tune
-    public static double GATE_SERVO_CLOSED          = 0;
-    public static double GATE_SERVO_OPEN            = 0.2;
-    public static double AUTO_SHOOTER_TIME          = 5000; //Tune
+    public static final double HOOD_SERVO_MIN_POS         = 0; //Tune
+    public static final double HOOD_SERVO_MAX_POS         = 0.35; //Tune
+
+    public static final double GATE_SERVO_CLOSED            = 0;
+    public static final double GATE_SERVO_OPEN              = 0.2;
+    public static final double AUTO_SHOOTER_TIME            = 5000; //Tune
 
 }

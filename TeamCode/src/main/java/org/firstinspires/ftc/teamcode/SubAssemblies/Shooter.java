@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.SubAssemblies;
 
+//import static org.firstinspires.ftc.teamcode.Constants.TurretConstants.GOAL_HEIGHT_INCHES;
 import static org.firstinspires.ftc.teamcode.Constants.TurretConstants.GOAL_HEIGHT_INCHES;
 import static org.firstinspires.ftc.teamcode.Constants.TurretConstants.LIMELIGHT_LENS_HEIGHT_INCHES;
 import static org.firstinspires.ftc.teamcode.Constants.TurretConstants.LIMELIGHT_MOUNT_ANGLE_DEGREES;
 import static org.firstinspires.ftc.teamcode.Hardware.limelight;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Constants.ShooterConstants;
@@ -17,6 +19,7 @@ public class Shooter {
     public static double angleToGoalRadians;
     public static double distanceFromLimelightToGoalInches;
     public static boolean CanSee;
+    public static int myAprilTagIdCode;
     public static final ElapsedTime ShootingTimer = new ElapsedTime();
     private static boolean timerstarted = false;
 
@@ -36,6 +39,23 @@ public class Shooter {
 
         } else {
             CanSee = false;
+        }
+    }
+
+    public static void TagID() {
+        LLResult result = limelight.getLatestResult();
+
+        if (result != null && result.isValid()) {
+
+            for (LLResultTypes.FiducialResult tag :
+                    result.getFiducialResults()) {
+
+                myAprilTagIdCode = tag.getFiducialId();
+            }
+
+        } else {
+
+            myAprilTagIdCode = -1;
         }
     }
 

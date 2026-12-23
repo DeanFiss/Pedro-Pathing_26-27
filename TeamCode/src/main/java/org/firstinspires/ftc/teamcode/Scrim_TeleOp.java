@@ -3,7 +3,12 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.teamcode.Constants.DriveConstants.MAX_VELOCITY;
 import static org.firstinspires.ftc.teamcode.Hardware.limelight;
 import static org.firstinspires.ftc.teamcode.Hardware.pinpoint;
-import static org.firstinspires.ftc.teamcode.SubAssemblies.Turret.turretPower;
+
+
+//
+//
+//
+// import static org.firstinspires.ftc.teamcode.SubAssemblies.Turret.turretPower;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -26,7 +31,6 @@ public class Scrim_TeleOp extends OpMode {
     private boolean isRumbleActive = false;
     private boolean shouldRumble = false;
     private Intake intake;
-    private boolean isHolding = false;
 
 
 

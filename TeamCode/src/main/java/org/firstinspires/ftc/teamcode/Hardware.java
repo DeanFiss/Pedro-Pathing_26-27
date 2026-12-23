@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.AnalogInput;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -30,6 +32,10 @@ public class Hardware {
     public static Servo IntakeBarLeft;
     public static Servo Gate;
     public static Servo Hood;
+    public static CRServo crservo1;
+    public static CRServo crservo2;
+    public static AnalogInput crsencoder1;
+    public static AnalogInput crsencoder2;
     public static Limelight3A limelight;
     public static TouchSensor limitSwitch;
     public static NormalizedColorSensor coloursensor;
@@ -85,7 +91,8 @@ public class Hardware {
         IntakeBarRight = hardwareMap.get(Servo.class, "Intakesright");
         Hood = hardwareMap.get(Servo.class, "Hood");
         Gate = hardwareMap.get(Servo.class, "Gate");
-
+        crservo1 = hardwareMap.get(CRServo.class, "crservo1");
+        crservo2 = hardwareMap.get(CRServo.class, "crservo2");
 
 
         //Pinpont
@@ -99,6 +106,8 @@ public class Hardware {
         //Sensors
         limitSwitch = hardwareMap.get(TouchSensor.class, "Limitswitch");
         coloursensor = hardwareMap.get(NormalizedColorSensor.class, "Coloursensor" );
+        crsencoder1 = hardwareMap.get(AnalogInput.class, "crsencoder1");
+        crsencoder2 = hardwareMap.get(AnalogInput.class, "crsencoder2");
 
         //LimeLight
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
