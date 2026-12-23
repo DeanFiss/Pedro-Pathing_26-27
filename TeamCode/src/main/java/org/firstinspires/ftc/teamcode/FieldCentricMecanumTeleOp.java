@@ -20,7 +20,7 @@ public class FieldCentricMecanumTeleOp extends OpMode {
     private Hardware hardware;
     private TurretController turret;
 
-    private static final double PROJECTILE_SPEED_IN_PER_SEC = 180.0;
+    private static final double PROJECTILE_SPEED_IN_PER_SEC = 180.0; //hook up to limelight make thrid lookup table for in per sec formula and put here
     private static final double VELOCITY_LEAD_GAIN = 1.0;
     private static final double TURN_FEEDFORWARD_DEG = 8.0;
 
@@ -55,7 +55,8 @@ public class FieldCentricMecanumTeleOp extends OpMode {
         follower.update();
 
         if (gamepad1.startWasPressed()) {
-            Pose cornerPose = new Pose(7.04234, 6.1811, Math.toRadians(90));
+            Pose cornerPose = new Pose(7.04234, 6.1811, Math.toRadians(90)); //tune
+            //add kill switch that keeps robot at zero if we cant zero the robot
             follower.setPose(cornerPose);
             lastRobotX = cornerPose.x();
             lastRobotY = cornerPose.y();
@@ -83,7 +84,7 @@ public class FieldCentricMecanumTeleOp extends OpMode {
         double rotX = x * Math.cos(-botHeading) - y * Math.sin(-botHeading);
         double rotY = x * Math.sin(-botHeading) + y * Math.cos(-botHeading);
 
-        rotX = rotX * 1.1;
+        rotX = rotX * 1.1; //strafe compensation
         double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1);
         double fl = (rotY + rotX + rx) / denominator;
         double bl = (rotY - rotX + rx) / denominator;
